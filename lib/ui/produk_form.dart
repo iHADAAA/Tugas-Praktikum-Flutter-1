@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:app_1/ui/produk_detail.dart';
+import 'package:app_1/ui/produk_page.dart';
 
 class ProdukForm extends StatefulWidget {
   const ProdukForm({super.key});
@@ -11,8 +11,10 @@ class ProdukForm extends StatefulWidget {
 class _ProdukFormState extends State<ProdukForm> {
   final TextEditingController _kodeProdukTextBoxController =
       TextEditingController();
+
   final TextEditingController _namaProdukTextBoxController =
       TextEditingController();
+
   final TextEditingController _hargaProdukTextBoxController =
       TextEditingController();
 
@@ -81,10 +83,11 @@ class _ProdukFormState extends State<ProdukForm> {
   Widget _tombolSimpan() {
     return ElevatedButton(
       onPressed: () {
-        String kodeProduk = _kodeProdukTextBoxController.text;
-        String namaProduk = _namaProdukTextBoxController.text;
-        int harga = int.parse(_hargaProdukTextBoxController.text);
-        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>ProdukDetail(kodeProduk: kodeProduk, namaProduk: namaProduk, harga: harga,)));
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => ProdukPage(),
+          ),
+        );
       },
       child: const Text("Simpan"),
     );
